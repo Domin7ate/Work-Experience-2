@@ -11,15 +11,10 @@ generated 2026-10-14T16:42:07Z
 ## Source files
 
 | File | Lines | Result |
-| ---- | ----: | ------ |
 
-| `src/components/StatTile.jsx` | 102 | no importers found |
-| `src/components/charts/TrendChart.jsx` | 142 | no importers found |
-| `src/hooks/useFetch.js` | 129 | no importers found |
-| `src/pages/InvoicesPage.jsx` | 138 | no importers found |
 | `src/pages/overview/panels/RecentActivityPanel.jsx` | 28 | no importers found |
 
-5 files, 539 lines
+1 file, 28 lines
 
 ## Packages
 
