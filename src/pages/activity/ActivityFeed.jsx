@@ -18,7 +18,13 @@ export default function ActivityFeed({ events, compact, total }) {
     const needle = appliedQuery.trim().toLowerCase();
 
     return events.filter((event) => {
-      // Keep your existing filtering logic here
+      if (type !== "all" && event.type !== type) return false;
+      if (!needle) return true;
+      return (
+        event.message.toLowerCase().includes(needle) ||
+        event.actor.toLowerCase().includes(needle) ||
+        event.target.toLowerCase().includes(needle)
+      );
     });
   }, [events, appliedQuery, type]);
 
