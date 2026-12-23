@@ -11,7 +11,6 @@ export default function ActivityPage() {
   const { api, account } = useOutletContext();
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [type, setType] = useState("all");
   const [density, setDensity] = useState("comfortable");
 
   useEffect(() => {
@@ -77,25 +76,6 @@ export default function ActivityPage() {
           </div>
         ))}
       </div>
-      <div className="chips">
-        <button
-          type="button"
-          className={`chip ${type === "all" ? "is-active" : ""}`}
-          onClick={() => setType("all")}
-        >
-          All
-        </button>
-        {EVENT_TYPES.map((entry) => (
-          <button
-            type="button"
-            key={entry.type}
-            className={`chip ${type === entry.type ? "is-active" : ""}`}
-            onClick={() => setType(entry.type)}
-          >
-            {entry.label}
-          </button>
-        ))}
-      </div>
 
       <div className="card">
         {loading ? (
@@ -105,6 +85,7 @@ export default function ActivityPage() {
             events={events}
             compact={density === "compact"}
             total={events.length}
+            loading={loading}
           />
         )}
       </div>
