@@ -32,7 +32,35 @@ export default function ActivityFeed({ events, compact, total, loading }) {
   return (
     <>
       <div className="filters">
-        {/* your search box and chips stay here */}
+        <input
+          type="search"
+          className="input input--search"
+          placeholder="Search by person, customer or message"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          aria-label="Search activity"
+        />
+
+        <div className="chips">
+          <button
+            type="button"
+            className={`chip ${type === "all" ? "is-active" : ""}`}
+            onClick={() => setType("all")}
+          >
+            All
+          </button>
+
+          {EVENT_TYPES.map((entry) => (
+            <button
+              type="button"
+              key={entry.type}
+              className={`chip ${type === entry.type ? "is-active" : ""}`}
+              onClick={() => setType(entry.type)}
+            >
+              {entry.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="card">
